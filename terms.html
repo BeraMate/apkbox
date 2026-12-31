@@ -3,18 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Terms &amp; Conditions — ApkBox</title>
-<meta name="description" content="These terms govern your use of the ApkBox website, demo and Android app provided by MindTrading. By using ApkBox, you agree to these terms.">
+<title>Terms and Conditions — ApkBox</title>
+<meta name="description" content="Terms for the ApkBox website, Android app and build service, including content rights, acceptable use, signing keys and publishing on Google Play.">
 <meta name="theme-color" content="#fffcf8">
 <meta property="og:site_name" content="ApkBox">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Terms &amp; Conditions — ApkBox">
-<meta property="og:description" content="These terms govern your use of the ApkBox website, demo and Android app provided by MindTrading. By using ApkBox, you agree to these terms.">
+<meta property="og:title" content="Terms and Conditions — ApkBox">
+<meta property="og:description" content="Terms for the ApkBox website, Android app and build service, including content rights, acceptable use, signing keys and publishing on Google Play.">
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/dm-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script defer src="assets/site.js"></script>
+<style>
+/* Keep a downloaded copy readable if the rest of the site is not beside it. */
+@layer standalone {
+  :root{--ink:#1f1b19;--muted:#635e59;--paper:#fffcf8;--orange:#ed571d;--line:#eae3dc;--deep:#c5410b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+  .wrap{width:min(89%,67rem);margin:auto}
+  .brand img,.skip:not(:focus){display:none}
+  .ico{width:1.2em;height:1.2em;vertical-align:middle;margin-inline-end:.45em}
+  .nav-row,.footer-main,.fine,.nav-row nav,.footer-main nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  .nav-row,.footer-main,.fine{padding-block:1.1rem;border-bottom:1px solid var(--line)}
+  .brand{font-size:1.5rem;font-weight:700;letter-spacing:-.05em}
+  .contact-link{background:var(--ink);color:white;border-radius:2rem;padding:.6rem 1rem}
+  a{text-decoration:none;color:inherit}
+  .legal-top{padding:4rem 0 2.4rem;border-bottom:1px solid var(--line)}
+  h1,h2,h3{letter-spacing:-.04em;line-height:1.15}
+  h1{margin:.9rem 0;font-size:clamp(2.6rem,5vw,4.65rem)}
+  .kicker{color:var(--deep);font-weight:700}
+  .legal{display:grid;grid-template-columns:24% 68%;gap:8%;padding:3rem 0;align-items:start}
+  .legal article p{font-size:1.1rem;color:var(--muted);line-height:1.74;margin:0 0 1.12rem}
+  .legal article p.lead{color:var(--ink);font-size:1.27rem}
+  .legal article a{color:var(--deep);text-decoration:underline;text-underline-offset:4px}
+  .legal h2{margin:2.65rem 0 1rem;font-size:1.82rem}
+  .legal nav{position:sticky;top:1rem;color:var(--muted);font-size:.97rem}
+  .fine{font-size:.88rem;color:var(--muted)}
+  @media(max-width:780px){.legal{grid-template-columns:100%;gap:1.6rem}.nav-row nav{order:3;width:100%;font-size:.93rem;gap:.4rem}}
+}
+/* Terms typography and section navigation. */
+.legal article,.legal nav{min-width:0;overflow-wrap:anywhere}
+.legal article ul{margin:.5rem 0 1.45rem;padding-inline-start:1.42rem;color:var(--muted);font-size:1.1rem;line-height:1.68;letter-spacing:-.014em}
+.legal article li{padding-inline-start:.27rem}
+.legal article li+li{margin-top:.55rem}
+.legal article li::marker{color:var(--deep)}
+.legal article strong{color:var(--ink)}
+.legal article h3{margin:2rem 0 .85rem;font-size:1.29rem;line-height:1.35}
+.legal article h2{line-height:1.22}
+.legal article code{font-size:.9em;overflow-wrap:anywhere;background:#f7eee5;color:var(--ink);padding:.12em .3em;border-radius:.3em}
+.legal .policy-nav{display:block;max-height:calc(100vh - 8.5rem);max-height:calc(100dvh - 8.5rem);overflow:auto;padding:0 .5rem .25rem 0;scrollbar-width:thin;scrollbar-color:#cdbbaa transparent}
+.policy-nav>strong{display:block;color:var(--ink)}
+.toc-links a{display:grid;grid-template-columns:1.7rem 1fr;align-items:baseline;line-height:1.4;padding:.39rem 0}
+.toc-links a span:first-child{font-variant-numeric:tabular-nums;color:var(--deep)}
+.toc-links a:hover{color:var(--deep)}
+.toc-links a:focus-visible{outline-offset:-1px}
+.policy-compact{display:none}
+@media(max-width:780px){
+  .legal .policy-nav{display:none}
+  .policy-compact{display:block;border-bottom:1px solid var(--line);padding-bottom:1rem}
+  .policy-compact summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:700;min-height:2.8rem;list-style:none}
+  .policy-compact summary::after{content:'+';font-size:1.45rem;color:var(--deep)}
+  .policy-compact[open] summary::after{content:'−'}
+  .policy-compact .toc-links a{padding:.74rem 0;color:var(--muted)}
+  .legal article p,.legal article ul{font-size:1.04rem}
+  .legal article p.lead{font-size:1.14rem}
+  .legal h2{font-size:1.59rem}
+  .legal article h3{font-size:1.22rem}
+}
+@media print{
+  .legal .policy-nav,.policy-compact{display:none}
+  .legal{display:block}
+  .legal li{break-inside:avoid}
+  .legal h2,.legal h3{break-after:avoid}
+  .legal article ul{font-size:11pt}
+}
+</style>
 </head>
 <body class="terms">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,8 +90,222 @@
 <button hidden class="menu-button" aria-controls="nav" aria-expanded="false" aria-label="Open navigation"><svg class="ico i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg class="ico i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
 </div></header>
 <main id="main">
-<div class="wrap legal-wrap"><div class="legal-top"><div class="kicker">ApkBox by MindTrading</div><h1>Terms &amp; Conditions</h1><p>Last updated December 31, 2026</p></div>
-<div class="legal"><nav aria-label="On this page"><strong>On this page</strong><a href="#using">Using ApkBox</a><a href="#rights">Content and ownership</a><a href="#conduct">Acceptable use</a><a href="#distribution">Testing and publishing</a><a href="#availability">Availability and limits</a><a href="#privacy">Privacy and updates</a><a href="#contact">Contact</a></nav><article><p class="lead">These terms govern your use of the ApkBox website, demo and Android app provided by MindTrading. By using ApkBox, you agree to these terms.</p><section id="using"><h2>Using ApkBox</h2><p>ApkBox helps you package a website or HTML as an Android app. The interactive demo illustrates the process locally. It does not create installable files. Actual builds take place through the Android app and its configured build service.</p><p>You must have the authority to agree to these terms for yourself or the organization you represent.</p></section><section id="rights"><h2>Content and ownership</h2><p>You retain your rights to the content, names, HTML, icons and other materials you supply. You give MindTrading permission to process and reproduce them as necessary to perform the build and deliver the resulting files.</p><p>Use only websites and materials you own or have permission to package and distribute. Building an app does not grant rights to another person’s content or trademarks. MindTrading and its licensors retain their rights to the ApkBox software, site and branding.</p></section><section id="conduct"><h2>Acceptable use</h2><p>Do not use ApkBox for impersonation, deceptive applications, unlawful distribution, malicious code or unauthorized data collection. Do not interfere with the service, evade its safeguards or use someone else’s project without permission.</p><p>We may restrict access to protect users and the service, comply with law or address violations of these terms.</p></section><section id="distribution"><h2>Testing and publishing</h2><p>Review your project settings and test the APK on your intended devices. Keep backups of your source and records needed for future updates. Make sure the app’s content, permissions and privacy disclosures meet the requirements of your distribution channel.</p><p>You decide whether to submit your app. You are responsible for your developer account, store listing, required permissions and any applicable fees. Google Play controls review, approval and availability. A successful build does not guarantee store acceptance.</p></section><section id="availability"><h2>Availability and limits</h2><p>Build times are estimates. Network conditions, website behavior and service availability can affect results. Features may change, and we cannot guarantee uninterrupted access or compatibility with every website, platform or device.</p><p>To the extent permitted by law, the service is provided as available. MindTrading is not liable for indirect or consequential losses from using it. Nothing in these terms excludes rights or remedies that applicable law protects.</p></section><section id="privacy"><h2>Privacy and updates</h2><p>Read the <a href="privacy.html">Privacy Policy</a> to understand how information is handled. We may update these terms by posting the revised version with a new date. Review the terms before continuing to use ApkBox after a change.</p></section><section id="contact"><h2>Contact</h2><p>For questions about these terms, email MindTrading at <a href="mailto:mindtradingapp@gmail.com">mindtradingapp@gmail.com</a>.</p></section></article></div></div>
+<div class="wrap legal-wrap">
+  <div class="legal-top">
+    <div class="kicker">ApkBox by MindTrading</div>
+    <h1>Terms and Conditions</h1>
+    <p><strong>Last updated:</strong> <time datetime="2026-12-31">31 December 2026</time></p>
+  </div>
+  <div class="legal">
+    <nav class="policy-nav" aria-label="On this page">
+      <strong>On this page</strong>
+      <div class="toc-links">
+<a href="#using"><span>1.</span><span>The service</span></a>
+<a href="#eligibility"><span>2.</span><span>Who may use ApkBox</span></a>
+<a href="#rights"><span>3.</span><span>Your content</span></a>
+<a href="#conduct"><span>4.</span><span>Acceptable use</span></a>
+<a href="#builds-and-files"><span>5.</span><span>Builds and files</span></a>
+<a href="#signing-keys"><span>6.</span><span>Signing keys</span></a>
+<a href="#distribution"><span>7.</span><span>Generated apps and Google Play</span></a>
+<a href="#ads"><span>8.</span><span>Ads in ApkBox</span></a>
+<a href="#intellectual-property"><span>9.</span><span>Intellectual property</span></a>
+<a href="#third-party-services"><span>10.</span><span>Third-party services</span></a>
+<a href="#availability"><span>11.</span><span>Availability</span></a>
+<a href="#disclaimer"><span>12.</span><span>Disclaimer</span></a>
+<a href="#liability"><span>13.</span><span>Limitation of liability</span></a>
+<a href="#responsibility"><span>14.</span><span>Your responsibility</span></a>
+<a href="#privacy"><span>15.</span><span>Privacy</span></a>
+<a href="#suspension"><span>16.</span><span>Suspension</span></a>
+<a href="#changes"><span>17.</span><span>Changes to these terms</span></a>
+<a href="#governing-law"><span>18.</span><span>Governing law</span></a>
+<a href="#contact"><span>19.</span><span>Contact</span></a>
+      </div>
+    </nav>
+    <details class="policy-compact">
+      <summary>On this page</summary>
+      <div class="toc-links">
+<a href="#using"><span>1.</span><span>The service</span></a>
+<a href="#eligibility"><span>2.</span><span>Who may use ApkBox</span></a>
+<a href="#rights"><span>3.</span><span>Your content</span></a>
+<a href="#conduct"><span>4.</span><span>Acceptable use</span></a>
+<a href="#builds-and-files"><span>5.</span><span>Builds and files</span></a>
+<a href="#signing-keys"><span>6.</span><span>Signing keys</span></a>
+<a href="#distribution"><span>7.</span><span>Generated apps and Google Play</span></a>
+<a href="#ads"><span>8.</span><span>Ads in ApkBox</span></a>
+<a href="#intellectual-property"><span>9.</span><span>Intellectual property</span></a>
+<a href="#third-party-services"><span>10.</span><span>Third-party services</span></a>
+<a href="#availability"><span>11.</span><span>Availability</span></a>
+<a href="#disclaimer"><span>12.</span><span>Disclaimer</span></a>
+<a href="#liability"><span>13.</span><span>Limitation of liability</span></a>
+<a href="#responsibility"><span>14.</span><span>Your responsibility</span></a>
+<a href="#privacy"><span>15.</span><span>Privacy</span></a>
+<a href="#suspension"><span>16.</span><span>Suspension</span></a>
+<a href="#changes"><span>17.</span><span>Changes to these terms</span></a>
+<a href="#governing-law"><span>18.</span><span>Governing law</span></a>
+<a href="#contact"><span>19.</span><span>Contact</span></a>
+      </div>
+    </details>
+    <article aria-label="ApkBox Terms and Conditions">
+<p class="lead">These Terms and Conditions govern your use of:</p>
+<ul>
+<li>the ApkBox website at <a href="https://apkbox.pages.dev/">https://apkbox.pages.dev/</a></li>
+<li>the ApkBox Android app</li>
+<li>the ApkBox build service</li>
+</ul>
+<p>ApkBox is provided by <strong>MindTrading</strong>. By using ApkBox, you agree to these terms. If you do not agree, do not use the website, the demo, or the app.</p>
+<p>Privacy practices are described in the <a href="https://apkbox.pages.dev/privacy">Privacy Policy</a>.</p>
+<section id="using">
+<h2 id="using-heading">1. The service</h2>
+<p>ApkBox helps you package a website, HTML, or site files as an Android app and download a signed APK and AAB.</p>
+<ul>
+<li>The website demo shows how the product works in the browser. It does not create installable files.</li>
+<li>The Android app sends a build request to the build service and lets you download the finished files.</li>
+<li>A typical build can take several minutes. Time depends on the project, the network, and server load.</li>
+</ul>
+<p>We may change, limit, or discontinue features. We do not guarantee that every website, file, device, or Android version will work.</p>
+</section>
+<section id="eligibility">
+<h2 id="eligibility-heading">2. Who may use ApkBox</h2>
+<p>You must be able to agree to these terms for yourself, or you must have authority to agree for the organization you represent.</p>
+<p>ApkBox is not directed at children under 13. If you are under the age required to agree to these terms where you live, you may use ApkBox only with the involvement of a parent or guardian.</p>
+</section>
+<section id="rights">
+<h2 id="rights-heading">3. Your content</h2>
+<p>You keep your rights in the websites, HTML, files, names, icons, and other material you supply.</p>
+<p>You give MindTrading permission to host, copy, process, and reproduce that material only as needed to:</p>
+<ul>
+<li>perform the build you request</li>
+<li>sign the app</li>
+<li>store the build for the retention period</li>
+<li>deliver the APK, AAB, and project files to you</li>
+<li>provide support you ask for</li>
+</ul>
+<p>You confirm that you own that material or have permission to use it, package it, and distribute the resulting app.</p>
+<p>Building an app with ApkBox does not give you rights to another person’s website, content, trademarks, or software.</p>
+</section>
+<section id="conduct">
+<h2 id="conduct-heading">4. Acceptable use</h2>
+<p>You may use ApkBox only for lawful purposes and only with material you are allowed to use.</p>
+<p>You must not use ApkBox to:</p>
+<ul>
+<li>copy or package a website, app, or brand you do not own or have permission to use</li>
+<li>impersonate another person, company, or app</li>
+<li>distribute malware, spyware, or deceptive software</li>
+<li>collect personal data without a lawful basis and a clear disclosure</li>
+<li>interfere with the service, overload it, or bypass its limits or security</li>
+<li>access another person’s builds, keys, or projects</li>
+<li>submit secrets that you are not allowed to share, except a signing key that you choose to use for your own build</li>
+</ul>
+<p>We may refuse, stop, or delete a build, and we may restrict access, if we reasonably believe these terms, the law, or the security of the service is at risk.</p>
+</section>
+<section id="builds-and-files">
+<h2 id="builds-and-files-heading">5. Builds and files</h2>
+<p>You are responsible for checking the source, app name, package name, icon, permissions, ads, and other settings before you build.</p>
+<p>A successful build means the service produced files. It does not mean the app is correct, secure, compatible, or ready for a store.</p>
+<p>Keep your own copies of:</p>
+<ul>
+<li>your website or HTML source</li>
+<li>the APK and AAB you download</li>
+<li>any signing key you need for future updates</li>
+</ul>
+<p>Build files on our server are kept for a limited time, as described in the Privacy Policy. After that period, or after you delete the project, the server copy may no longer be available.</p>
+</section>
+<section id="signing-keys">
+<h2 id="signing-keys-heading">6. Signing keys</h2>
+<p>If you use your own signing key, you are responsible for that key and its passwords.</p>
+<p>We use a submitted key only to sign the build you requested, then delete the server copy when the build ends. We do not keep your keystore as a permanent backup.</p>
+<p>If you lose the key that signed an app already published on Google Play, you may be unable to publish an update. MindTrading cannot recover a key that was not kept by you.</p>
+<p>A package name and signing key together identify an Android app. Choose both carefully before you publish.</p>
+</section>
+<section id="distribution">
+<h2 id="distribution-heading">7. Generated apps and Google Play</h2>
+<p>Apps you create with ApkBox are your apps.</p>
+<p>You are responsible for:</p>
+<ul>
+<li>the content and behavior of each generated app</li>
+<li>permissions, ads, analytics, and privacy disclosures in that app</li>
+<li>testing the APK before you distribute it</li>
+<li>your Google Play developer account, store listing, declarations, and fees</li>
+<li>complying with Google Play policies and other laws that apply to the app</li>
+</ul>
+<p>Google decides whether to review, approve, reject, or remove an app. A build from ApkBox is not an approval, a ranking, or a promise of installs or revenue.</p>
+<p>If a generated app loads your website, visitors to that app are also subject to the website’s own terms and privacy practices.</p>
+</section>
+<section id="ads">
+<h2 id="ads-heading">8. Ads in ApkBox</h2>
+<p>The ApkBox app may show ads. Ads are provided by third parties, including Google AdMob.</p>
+<p>You must not click ads in a misleading way, use automated tools to generate ad traffic, or encourage invalid ad activity.</p>
+<p>Ad availability can change. Ads are not part of the build output unless you separately configure ads for an app you generate.</p>
+</section>
+<section id="intellectual-property">
+<h2 id="intellectual-property-heading">9. Intellectual property</h2>
+<p>MindTrading and its licensors own ApkBox, including the app, website, branding, and software, except for third-party components and your own content.</p>
+<p>You may not copy, resell, reverse engineer, or create a competing service from ApkBox, except to the extent that applicable law does not allow that restriction.</p>
+<p>Android, Google Play, and AdMob are trademarks of Google LLC. ApkBox is not endorsed by Google.</p>
+</section>
+<section id="third-party-services">
+<h2 id="third-party-services-heading">10. Third-party services</h2>
+<p>ApkBox depends on third-party services, including hosting providers, Google advertising services, and the Android tools used to build apps.</p>
+<p>Those services have their own terms. We are not responsible for a third-party service that we do not control.</p>
+<p>The website and app may link to other sites. We are not responsible for those sites.</p>
+</section>
+<section id="availability">
+<h2 id="availability-heading">11. Availability</h2>
+<p>We aim to keep the website and build service available, but we do not promise uninterrupted or error-free operation.</p>
+<p>Builds can fail because of invalid source files, network errors, signing errors, server maintenance, or limits of the build tools. A failed build can be corrected and submitted again.</p>
+<p>We may update the build tools and SDKs used on the server.</p>
+</section>
+<section id="disclaimer">
+<h2 id="disclaimer-heading">12. Disclaimer</h2>
+<p>To the extent permitted by law, ApkBox is provided “as is” and “as available”.</p>
+<p>MindTrading does not warrant that:</p>
+<ul>
+<li>a build will succeed</li>
+<li>a generated app will be accepted by Google Play or any other store</li>
+<li>a generated app will work on every device</li>
+<li>the service will be uninterrupted or free of errors</li>
+</ul>
+<p>Nothing in these terms removes rights that cannot be excluded under applicable law.</p>
+</section>
+<section id="liability">
+<h2 id="liability-heading">13. Limitation of liability</h2>
+<p>To the extent permitted by law, MindTrading is not liable for indirect, incidental, special, or consequential loss, including lost profits, lost data, lost signing keys, store rejection, or business interruption, arising from your use of ApkBox.</p>
+<p>To the extent permitted by law, our total liability for a claim relating to ApkBox is limited to the amount you paid us for the service in the 3 months before the claim. If you paid nothing, that amount is zero, except where the law requires otherwise.</p>
+</section>
+<section id="responsibility">
+<h2 id="responsibility-heading">14. Your responsibility</h2>
+<p>You are responsible for your use of ApkBox and for the apps you create. If your use of ApkBox, or an app you publish, causes a claim by another person, you will be responsible for that claim to the extent it results from your content, your instructions, or your breach of these terms, except where the law provides otherwise.</p>
+</section>
+<section id="privacy">
+<h2 id="privacy-heading">15. Privacy</h2>
+<p>Our collection and use of information is described in the Privacy Policy at <a href="https://apkbox.pages.dev/privacy">https://apkbox.pages.dev/privacy</a>.</p>
+<p>By using ApkBox, you acknowledge that policy.</p>
+</section>
+<section id="suspension">
+<h2 id="suspension-heading">16. Suspension</h2>
+<p>We may suspend or end access to the build service if you breach these terms, if continued access creates a security or legal risk, or if we discontinue the service.</p>
+<p>You may stop using ApkBox at any time. You can delete projects in the app and uninstall the app from your phone.</p>
+</section>
+<section id="changes">
+<h2 id="changes-heading">17. Changes to these terms</h2>
+<p>We may update these terms by posting a revised version at <a href="https://apkbox.pages.dev/terms">https://apkbox.pages.dev/terms</a> with a new “Last updated” date.</p>
+<p>If you continue to use ApkBox after the updated terms are posted, the updated terms apply. If you do not agree, stop using ApkBox.</p>
+</section>
+<section id="governing-law">
+<h2 id="governing-law-heading">18. Governing law</h2>
+<p>These terms are governed by the laws that apply to MindTrading, without limiting any mandatory consumer rights you have where you live.</p>
+</section>
+<section id="contact">
+<h2 id="contact-heading">19. Contact</h2>
+<p>MindTrading<br />
+Email: <a href="mailto:mindtradingapp@gmail.com">mindtradingapp@gmail.com</a><br />
+Website: <a href="https://apkbox.pages.dev/">https://apkbox.pages.dev/</a><br />
+Terms and Conditions: <a href="https://apkbox.pages.dev/terms">https://apkbox.pages.dev/terms</a><br />
+Privacy Policy: <a href="https://apkbox.pages.dev/privacy">https://apkbox.pages.dev/privacy</a></p>
+</section>
+    </article>
+  </div>
+</div>
 </main>
 <footer class="footer"><div class="wrap">
 <div class="footer-main"><a class="brand" href="index.html" aria-label="ApkBox home"><img width="44" height="44" src="assets/logo.webp" alt="">ApkBox</a>
