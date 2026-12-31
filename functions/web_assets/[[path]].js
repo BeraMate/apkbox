@@ -1,8 +1,4 @@
-// Expose only approved public images, never arbitrary bucket keys.
-const types = new Map([
-  ["png","image/png"], ["jpg","image/jpeg"], ["jpeg","image/jpeg"],
-  ["webp","image/webp"], ["avif","image/avif"], ["gif","image/gif"],
-  ["ico","image/x-icon"]
+  ["ico","image/x-icon"], ["json","application/json"]
 ]);
 
 export async function onRequest({ request, params, env }) {
@@ -13,11 +9,15 @@ export async function onRequest({ request, params, env }) {
   const parts = params.path;
   if (!Array.isArray(parts) || !parts.length ||
       !parts.every(s => /^[A-Za-z0-9_-][A-Za-z0-9_.-]*$/.test(s))) {
-    return new Response(null, {status: 404});
+    return new Response(null, {status: 404, headers: {"Cache-Control": "no-store"}});
   }
   const path = parts.join("/");
   const type = types.get(path.split(".").pop().toLowerCase());
-  if (!type || !path.includes(".")) return new Response(null, {status: 404});
+  const isJson = type === "application/json";
+  const allowed = isJson
+    ? parts.length === 2 && parts[0] === "secret" && parts[1].toLowerCase().endsWith(".json")
+    : parts[0] !== "secret";
+  if (!allowed || !type || !parts[parts.length - 1].includes(".")) return new Response(null, {status: 404, headers: {"Cache-Control": "no-store"}});
 
   const bucket = env.APKBOX_BUCKET;
   if (!bucket || typeof bucket.get !== "function" || typeof bucket.head !== "function") {
@@ -29,11 +29,11 @@ export async function onRequest({ request, params, env }) {
     let file = await read("web_assets/" + path);
     // Compatibility with the existing logo stored at the bucket root.
     if (!file && path === "logo_transparent.png") file = await read(path);
-    if (!file) return new Response(null, {status: 404});
+    if (!file) return new Response(null, {status: 404, headers: {"Cache-Control": "no-store"}});
     return new Response(method === "HEAD" ? null : file.body, {headers: {
       "Content-Type": type,
       "Content-Length": String(file.size),
-      "Cache-Control": "public, max-age=3600",
+      "Cache-Control": isJson ? "no-store" : "public, max-age=3600",
       "ETag": file.httpEtag,
       "X-Content-Type-Options": "nosniff"
     }});
