@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ApkBox ASO · 22 countries</title>
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --card: #fffdf9;
+      --ink: #1f2328;
+      --muted: #6b7280;
+      --line: #e7e0d6;
+      --accent: #0d9488;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.5 system-ui, -apple-system, sans-serif;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 32px;
+      letter-spacing: -0.03em;
+    }
+    .lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    a.country {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      color: inherit;
+      text-decoration: none;
+    }
+    a.country:hover,
+    a.country:focus-visible {
+      border-color: var(--accent);
+      outline: none;
+    }
+    .num {
+      width: 28px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+    }
+    .flag { font-size: 22px; line-height: 1; }
+    .name { font-weight: 650; }
+    .meta {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 450;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ApkBox ASO</h1>
+    <p class="lead">২২টি দেশের ফাইল। একটি দেশে ক্লিক করলে সেই দেশের ASO ফাইল খুলবে।</p>
+    <div class="grid">
+      <a class="country" href="United-States.md"><span class="num">01</span><span class="flag">🇺🇸</span><span><span class="name">United States</span><span class="meta">en-US · United-States.md</span></span></a>
+      <a class="country" href="United-Kingdom.md"><span class="num">02</span><span class="flag">🇬🇧</span><span><span class="name">United Kingdom</span><span class="meta">en-GB · United-Kingdom.md</span></span></a>
+      <a class="country" href="Canada.md"><span class="num">03</span><span class="flag">🇨🇦</span><span><span class="name">Canada</span><span class="meta">en-CA · Canada.md</span></span></a>
+      <a class="country" href="Australia.md"><span class="num">04</span><span class="flag">🇦🇺</span><span><span class="name">Australia</span><span class="meta">en-AU · Australia.md</span></span></a>
+      <a class="country" href="India.md"><span class="num">05</span><span class="flag">🇮🇳</span><span><span class="name">India</span><span class="meta">en-IN · India.md</span></span></a>
+      <a class="country" href="Bangladesh.md"><span class="num">06</span><span class="flag">🇧🇩</span><span><span class="name">Bangladesh</span><span class="meta">en · Bangladesh.md</span></span></a>
+      <a class="country" href="Pakistan.md"><span class="num">07</span><span class="flag">🇵🇰</span><span><span class="name">Pakistan</span><span class="meta">en · Pakistan.md</span></span></a>
+      <a class="country" href="Indonesia.md"><span class="num">08</span><span class="flag">🇮🇩</span><span><span class="name">Indonesia</span><span class="meta">id · Indonesia.md</span></span></a>
+      <a class="country" href="Philippines.md"><span class="num">09</span><span class="flag">🇵🇭</span><span><span class="name">Philippines</span><span class="meta">fil · Philippines.md</span></span></a>
+      <a class="country" href="Brazil.md"><span class="num">10</span><span class="flag">🇧🇷</span><span><span class="name">Brazil</span><span class="meta">pt-BR · Brazil.md</span></span></a>
+      <a class="country" href="Mexico.md"><span class="num">11</span><span class="flag">🇲🇽</span><span><span class="name">Mexico</span><span class="meta">es-419 · Mexico.md</span></span></a>
+      <a class="country" href="Colombia.md"><span class="num">12</span><span class="flag">🇨🇴</span><span><span class="name">Colombia</span><span class="meta">es-419 · Colombia.md</span></span></a>
+      <a class="country" href="Argentina.md"><span class="num">13</span><span class="flag">🇦🇷</span><span><span class="name">Argentina</span><span class="meta">es-419 · Argentina.md</span></span></a>
+      <a class="country" href="Germany.md"><span class="num">14</span><span class="flag">🇩🇪</span><span><span class="name">Germany</span><span class="meta">de-DE · Germany.md</span></span></a>
+      <a class="country" href="France.md"><span class="num">15</span><span class="flag">🇫🇷</span><span><span class="name">France</span><span class="meta">fr-FR · France.md</span></span></a>
+      <a class="country" href="Japan.md"><span class="num">16</span><span class="flag">🇯🇵</span><span><span class="name">Japan</span><span class="meta">ja-JP · Japan.md</span></span></a>
+      <a class="country" href="South-Korea.md"><span class="num">17</span><span class="flag">🇰🇷</span><span><span class="name">South Korea</span><span class="meta">ko-KR · South-Korea.md</span></span></a>
+      <a class="country" href="Turkey.md"><span class="num">18</span><span class="flag">🇹🇷</span><span><span class="name">Türkiye</span><span class="meta">tr-TR · Turkey.md</span></span></a>
+      <a class="country" href="Saudi-Arabia.md"><span class="num">19</span><span class="flag">🇸🇦</span><span><span class="name">Saudi Arabia</span><span class="meta">ar · Saudi-Arabia.md</span></span></a>
+      <a class="country" href="United-Arab-Emirates.md"><span class="num">20</span><span class="flag">🇦🇪</span><span><span class="name">United Arab Emirates</span><span class="meta">ar · United-Arab-Emirates.md</span></span></a>
+      <a class="country" href="Egypt.md"><span class="num">21</span><span class="flag">🇪🇬</span><span><span class="name">Egypt</span><span class="meta">ar · Egypt.md</span></span></a>
+      <a class="country" href="Iraq.md"><span class="num">22</span><span class="flag">🇮🇶</span><span><span class="name">Iraq</span><span class="meta">ar · Iraq.md</span></span></a>
+    </div>
+  </main>
+</body>
+</html>
