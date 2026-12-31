@@ -20,16 +20,25 @@ export async function onRequest({ request, params, env }) {
   if (!type || !path.includes(".")) return new Response(null, {status: 404});
 
   const bucket = env.APKBOX_BUCKET;
-  const read = key => method === "HEAD" ? bucket.head(key) : bucket.get(key);
-  let file = await read("web_assets/" + path);
-  // Compatibility with the existing logo stored at the bucket root.
-  if (!file && path === "logo_transparent.png") file = await read(path);
-  if (!file) return new Response(null, {status: 404});
-  return new Response(method === "HEAD" ? null : file.body, {headers: {
-    "Content-Type": type,
-    "Content-Length": String(file.size),
-    "Cache-Control": "public, max-age=3600",
-    "ETag": file.httpEtag,
-    "X-Content-Type-Options": "nosniff"
-  }});
+  if (!bucket || typeof bucket.get !== "function" || typeof bucket.head !== "function") {
+    console.error("web_assets: missing or invalid APKBOX_BUCKET R2 binding");
+    return new Response("Asset storage not configured", {status:503, headers:{"Cache-Control":"no-store"}});
+  }
+  try {
+    const read = key => method === "HEAD" ? bucket.head(key) : bucket.get(key);
+    let file = await read("web_assets/" + path);
+    // Compatibility with the existing logo stored at the bucket root.
+    if (!file && path === "logo_transparent.png") file = await read(path);
+    if (!file) return new Response(null, {status: 404});
+    return new Response(method === "HEAD" ? null : file.body, {headers: {
+      "Content-Type": type,
+      "Content-Length": String(file.size),
+      "Cache-Control": "public, max-age=3600",
+      "ETag": file.httpEtag,
+      "X-Content-Type-Options": "nosniff"
+    }});
+  } catch (err) {
+    console.error("web_assets: R2 asset error", err.name, err.message);
+    return new Response("Asset temporarily unavailable", {status:502, headers:{"Cache-Control":"no-store"}});
+  }
 }
