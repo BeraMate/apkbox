@@ -1,3 +1,8 @@
+// Public endpoint. "secret" is a folder name, not access control.
+// Never store credentials or private data in this public prefix.
+const types = new Map([
+  ["png","image/png"], ["jpg","image/jpeg"], ["jpeg","image/jpeg"],
+  ["webp","image/webp"], ["avif","image/avif"], ["gif","image/gif"],
   ["ico","image/x-icon"], ["json","application/json"]
 ]);
 
