@@ -1,0 +1,15 @@
+<svg viewBox="0 0 160 118" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="head" cx=".38" cy=".21" r=".81"><stop stop-color="#b6ff8a"/><stop offset=".36" stop-color="#75f272"/><stop offset=".77" stop-color="#3dd456"/><stop offset=".93" stop-color="#24a848"/><stop offset="1" stop-color="#208639"/></radialGradient>
+ <linearGradient id="stalk"><stop stop-color="#23943d"/><stop offset=".36" stop-color="#75ef66"/><stop offset=".52" stop-color="#a0ff7d"/><stop offset="1" stop-color="#169c35"/></linearGradient>
+ <linearGradient id="in"><stop stop-color="#47e460" stop-opacity="0"/><stop offset="1" stop-color="#0d8940"/></linearGradient>
+ <linearGradient id="eye" x2="0" y2="1"><stop stop-color="#263d29"/><stop offset=".32" stop-color="#071b0d"/><stop offset="1" stop-color="#0b2811"/></linearGradient>
+ <linearGradient id="lip" x1="0" x2="0" y1="1" y2=".84"><stop stop-color="#b1ff93" stop-opacity=".65"/><stop offset="1" stop-color="#82f684" stop-opacity="0"/></linearGradient>
+ <path id="shell" d="M6 102A74 75 0 0 1 154 102Q154 107 149 107Q78 111 11 107Q6 107 6 102Z"/>
+</defs>
+<rect transform="rotate(-32 37 28)" x="33" y="5" width="8" height="49" rx="4" fill="url(#stalk)"/>
+<rect transform="rotate(32 123 28)" x="119" y="5" width="8" height="49" rx="4" fill="url(#stalk)"/>
+<use href="#shell" fill="url(#head)"/><use href="#shell" fill="url(#lip)"/>
+<path d="M21 64q23-45 81-33Q58 23 21 64Z" fill="#e1ffd5" opacity=".77"/>
+<g fill="url(#eye)" stroke="#74df67" stroke-width="1.6"><ellipse cx="48" cy="78" rx="6.9" ry="7.7"/><ellipse cx="112" cy="78" rx="6.9" ry="7.7"/></g>
+</svg>
