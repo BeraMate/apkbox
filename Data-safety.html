@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ApkBox · Data safety কী সিলেক্ট করবেন</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #fffdf9;
+      --ink: #1c1917;
+      --muted: #6b6258;
+      --line: #e7e0d6;
+      --yes: #0f766e;
+      --yes-bg: #e7f6f3;
+      --no: #9f1239;
+      --no-bg: #fff1f2;
+      --warn: #9a3412;
+      --warn-bg: #fff7ed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 "Noto Sans Bengali", "Hind Siliguri", system-ui, sans-serif;
+    }
+    main { max-width: 920px; margin: 0 auto; padding: 32px 18px 72px; }
+    h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.03em; line-height: 1.2; }
+    h2 { margin: 0 0 10px; font-size: 22px; }
+    h3 { margin: 18px 0 8px; font-size: 18px; }
+    p { margin: 0 0 12px; }
+    .lead { color: var(--muted); margin-bottom: 22px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 18px 8px;
+      margin: 0 0 16px;
+    }
+    .step {
+      display: inline-block;
+      background: #1c1917;
+      color: white;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .pick, .skip, .note {
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 0 0 10px;
+    }
+    .pick { background: var(--yes-bg); color: #134e4a; }
+    .skip { background: var(--no-bg); color: #881337; }
+    .note { background: var(--warn-bg); color: var(--warn); }
+    .label { font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 15px; }
+    th, td { border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; padding: 8px 6px; }
+    th { color: var(--muted); font-weight: 650; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+    ul { margin: 0 0 12px; padding-left: 20px; }
+    li { margin: 0 0 6px; }
+    a { color: #0f766e; }
+    .small { color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ApkBox Data safety: কোন অপশন সিলেক্ট করবেন</h1>
+    <p class="lead">এই পাতা Play Console-এর <strong>App content → Data safety</strong> ফর্মের জন্য। উত্তরগুলো ApkBox অ্যাপ, বিল্ড সার্ভার, AdMob, আর ৩১ ডিসেম্বর ২০২৬-এর প্রাইভেসি পলিসি মিলিয়ে লেখা। Console-এর লেখা ইংরেজিতে থাকে, তাই সিলেক্ট করার নামগুলো ইংরেজিতেই রাখা হয়েছে।</p>
+
+    <div class="card">
+      <h2>আগে এটা বুঝুন</h2>
+      <p>Data safety মানে অ্যাপ ইনস্টলের আগে Play Store-এ দেখানো হবে অ্যাপ কোন ডেটা নেয়, কার সঙ্গে শেয়ার করে, আর মুছে ফেলা যায় কিনা।</p>
+      <ul>
+        <li><strong>Collected</strong> মানে ডেটা ফোন থেকে বেরিয়ে আপনার সার্ভারে বা কোনো SDK-তে যায়।</li>
+        <li><strong>Shared</strong> মানে সেই ডেটা অন্য কোম্পানির নিজের কাজে যায়। AdMob-এর Google-এ ডেটা যাওয়া sharing। DigitalOcean আপনার হয়ে ফাইল রাখে, তাই সেটা sharing নয়।</li>
+        <li>ফোনেই থাকা প্রজেক্ট, আর শুধু ফোনে সেভ করা সাইনিং কী, এই ফর্মে আসে না। বিল্ডের সময় সার্ভারে পাঠানো ডেটা আসে।</li>
+        <li>ApkBox দিয়ে বানানো অন্য অ্যাপের Data safety আলাদা। এখানে শুধু ApkBox অ্যাপের ফর্ম ভরবেন।</li>
+      </ul>
+      <p class="note"><span class="label">কেন পুরনো নোট যথেষ্ট নয়:</span> অ্যাপে এখন Google AdMob আছে। তাই শুধু বিল্ডের ডেটা লিখলে ফর্ম অসম্পূর্ণ হবে। AdMob নিজেই advertising ID, আনুমানিক লোকেশন, অ্যাপের ব্যবহার, crash log আর diagnostics নিতে পারে।</p>
+    </div>
+
+    <div class="card">
+      <span class="step">ধাপ ১</span>
+      <h2>Overview</h2>
+      <p>Play Console খুলে অ্যাপ সিলেক্ট করুন। তারপর <strong>Policy and programs → App content → Data safety → Start</strong> বা <strong>Manage</strong>।</p>
+      <p>Overview পড়ে <strong>Next</strong> চাপুন। এখানে কোনো ডেটা অপশন সিলেক্ট করতে হয় না।</p>
+    </div>
+
+    <div class="card">
+      <span class="step">ধাপ ২</span>
+      <h2>Data collection and security</h2>
+
+      <h3>Does your app collect or share any of the required user data types?</h3>
+      <p class="pick"><span class="label">Yes</span> সিলেক্ট করুন। বিল্ডের জন্য URL, HTML, ফাইল, অ্যাপ সেটিংস আর install ID সার্ভারে যায়। AdMob-ও ডেটা নিতে পারে।</p>
+
+      <h3>Is all of the user data collected by your app encrypted in transit?</h3>
+      <p class="pick"><span class="label">Yes</span> সিলেক্ট করুন। ApkBox-এর সার্ভার কল HTTPS। অ্যাপে cleartext বন্ধ। AdMob-এর ডেটা TLS দিয়ে যায়।</p>
+
+      <h3>Which of the following methods of account creation does your app support?</h3>
+      <p class="pick"><span class="label">My app does not allow users to create an account</span> সিলেক্ট করুন। ApkBox-এ লগইন, ইমেইল, পাসওয়ার্ড বা Google Sign-In নেই।</p>
+      <p class="skip">Username and password, OAuth, আর অন্য account অপশন সিলেক্ট করবেন না।</p>
+
+      <h3>Account deletion URL</h3>
+      <p class="skip">অ্যাকাউন্ট নেই, তাই account deletion URL লাগবে না। এই ঘর খালি রাখুন, যদি Console সেটা দেখায়।</p>
+
+      <h3>Do you provide a way for users to request that their data is deleted?</h3>
+      <p class="pick"><span class="label">Yes</span> সিলেক্ট করুন। কারণ তিনটাই আছে:</p>
+      <ul>
+        <li>অ্যাপে প্রজেক্ট ডিলিট করলে সার্ভারের বিল্ড ফাইল মুছে যায়।</li>
+        <li>ইমেইল করে ডিলিট চাওয়া যায়: <a href="mailto:mindtradingapp@gmail.com">mindtradingapp@gmail.com</a></li>
+        <li>বিল্ড ফাইল ৩০ দিন পর নিজে থেকে মুছে যায়। Google ৯০ দিনের মধ্যে অটো ডিলিটকেও deletion হিসেবে মানে।</li>
+      </ul>
+      <p class="note">যদি Console ডেটা ডিলিটের জন্য একটা ওয়েব লিংক চায়, এই URL দিন: <a href="https://apkbox.pages.dev/privacy">https://apkbox.pages.dev/privacy</a>। পলিসির “Your choices and deletion” অংশে ডিলিটের উপায় লেখা আছে।</p>
+
+      <h3>Privacy policy</h3>
+      <p>ফর্মে বা স্টোর লিস্টিংয়ে প্রাইভেসি পলিসি URL দিতে হলে এটা দিন:</p>
+      <p class="pick"><a href="https://apkbox.pages.dev/privacy">https://apkbox.pages.dev/privacy</a></p>
+    </div>
+
+    <div class="card">
+      <span class="step">ধাপ ৩</span>
+      <h2>Data types: কোনগুলো টিক দেবেন</h2>
+      <p>নিচের ৮টাই টিক দিন। বাকি সব ক্যাটাগরি খালি রাখুন।</p>
+      <table>
+        <thead>
+          <tr><th>টিক দিন</th><th>কেন</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Location → Approximate location</td><td>AdMob IP থেকে মোটামুটি লোকেশন অনুমান করতে পারে। অ্যাপ লোকেশন পারমিশন চায় না।</td></tr>
+          <tr><td>Photos and videos → Photos</td><td>ইউজার চাইলে অ্যাপ আইকন আপলোড করে।</td></tr>
+          <tr><td>Files and docs → Files and docs</td><td>সাইটের ফাইল, আর নিজের সাইনিং কী ফাইল বিল্ডের সময় যায়।</td></tr>
+          <tr><td>App activity → App interactions</td><td>AdMob অ্যাপ চালু, ট্যাপ, অ্যাড দেখা এসব নিতে পারে।</td></tr>
+          <tr><td>App activity → Other user-generated content</td><td>ওয়েবসাইট URL, HTML, অ্যাপের নাম, প্যাকেজ নাম, বিল্ড সেটিংস।</td></tr>
+          <tr><td>App info and performance → Crash logs</td><td>AdMob crash log নিতে পারে।</td></tr>
+          <tr><td>App info and performance → Diagnostics</td><td>AdMob পারফরম্যান্স তথ্য নিতে পারে।</td></tr>
+          <tr><td>Device or other IDs → Device or other IDs</td><td>অ্যাপের install ID, আর AdMob-এর advertising ID ও app set ID।</td></tr>
+        </tbody>
+      </table>
+
+      <h3>এগুলো টিক দেবেন না</h3>
+      <p class="skip">Precise location, Name, Email address, User IDs, Address, Phone number, Financial info, Health, Messages, Videos, Audio, Calendar, Contacts, In-app search history, Installed apps, Other actions, Web browsing history, Other app performance data।</p>
+      <p class="small">Support বাটন ফোনের ইমেইল অ্যাপ খোলে। ApkBox নিজে ইমেইল ঠিকানা সার্ভারে পাঠায় না, তাই Email address টিক দেবেন না। কেউ ইমেইল করলে সেটা প্রাইভেসি পলিসিতে আলাদা করে লেখা আছে।</p>
+    </div>
+
+    <div class="card">
+      <span class="step">ধাপ ৪</span>
+      <h2>প্রতিটা ডেটা টাইপের উত্তর</h2>
+      <p>Data usage and handling-এ প্রতিটার পাশে <strong>Start</strong> চাপুন। নিচের উত্তর হুবহু দিন।</p>
+
+      <h3>1. Approximate location</h3>
+      <table>
+        <tr><th>প্রশ্ন</th><th>উত্তর</th></tr>
+        <tr><td>Collected, shared, or both?</td><td>Collected এবং Shared দুটোই</td></tr>
+        <tr><td>Processed ephemerally?</td><td>No</td></tr>
+        <tr><td>Required or optional?</td><td>Data collection is required</td></tr>
+        <tr><td>কেন collected?</td><td>Advertising or marketing, Analytics, Fraud prevention, security, and compliance</td></tr>
+        <tr><td>কেন shared?</td><td>Advertising or marketing, Analytics, Fraud prevention, security, and compliance</td></tr>
+      </table>
+      <p class="small">এটা AdMob-এর জন্য। আমাদের সার্ভার লোকেশন পারমিশন নেয় না।</p>
+
+      <h3>2. Photos</h3>
+      <table>
+        <tr><th>প্রশ্ন</th><th>উত্তর</th></tr>
+        <tr><td>Collected, shared, or both?</td><td>শুধু Collected</td></tr>
+        <tr><td>Processed ephemerally?</td><td>No</td></tr>
+        <tr><td>Required or optional?</td><td>Users can choose whether this data is collected</td></tr>
+        <tr><td>কেন collected?</td><td>App functionality</td></tr>
+      </table>
+      <p class="small">আইকন না দিলেও বিল্ড করা যায়। আইকন বিজ্ঞাপনের জন্য Google-এ যায় না।</p>
+
+      <h3>3. Files and docs</h3>
+      <table>
+        <tr><th>প্রশ্ন</th><th>উত্তর</th></tr>
+        <tr><td>Collected, shared, or both?</td><td>শুধু Collected</td></tr>
+        <tr><td>Processed ephemerally?</td><td>No</td></tr>
+        <tr><td>Required or optional?</td><td>Users can choose whether this data is collected</td></tr>
+        <tr><td>কেন collected?</td><td>App functionality</td></tr>
+      </table>
+      <p class="small">সাইট ফাইল না দিয়ে URL বা HTML দিয়েও বিল্ড করা যায়। নিজের কী দিলে কী ফাইল বিল্ডের সময় সার্ভারে যায়, বিল্ড শেষে মুছে যায়। সাইট ফাইল ৩০ দিন পর্যন্ত থাকতে পারে।</p>
+
+      <h3>4. App interactions</h3>
+      <table>
+        <tr><th>প্রশ্ন</th><th>উত্তর</th></tr>
+        <tr><td>Collected, shared, or both?</td><td>Collected এবং Shared দুটোই</td></tr>
+        <tr><td>Processed ephemerally?</td><td>No</td></tr>
+        <tr><td>Required or optional?</td><td>Data collection is required</td></tr>
+        <tr><td>কেন collected?</td><td>Advertising or marketing, Analytics, Fraud prevention, security, and compliance</td></tr>
+        <tr><td>কেন shared?</td><td>Advertising or marketing, Analytics, Fraud prevention, security, and compliance</td></tr>
+      </table>
+
+      <h3>5. Other user-generated content</h3>
+      <table>
+        <tr><th>প্রশ্ন</th><th>উত্তর</th></tr>
+        <tr><td>Collected, shared, or both?</td><td>শুধু Collected</td></tr>
+        <tr><td>Processed ephemerally?</td><td>No</td></tr>
+        <tr><td>Required or optional?</td><td>Data collection is required</td></tr>
+        <tr><td>কেন collected?</td><td>App functionality</td></tr>
+      </table>
+      <p class="small">বিল্ড করতে URL, HTML, অ্যাপের নাম ও সেটিংস সার্ভারে লাগে। এই কনটেন্ট অ্যাড টার্গেট করতে ব্যবহার হয় না।</p>
+
+      <h3>6. Crash logs</h3>
+      <table>
+        <tr><th>প্রশ্ন</th><th>উত্তর</th></tr>
+        <tr><td>Collected, shared, or both?</td><td>Collected এবং Shared দুটোই</td></tr>
+        <tr><td>Processed ephemerally?</td><td>No</td></tr>
+        <tr><td>Required or optional?</td><td>Data collection is required</td></tr>
+        <tr><td>কেন collected?</td><td>Advertising or marketing, Analytics, Fraud prevention, security, and compliance</td></tr>
+        <tr><td>কেন shared?</td><td>Advertising or marketing, Analytics, Fraud prevention, security, and compliance</td></tr>
+      </table>
+
+      <h3>7. Diagnostics</h3>
+      <table>
+        <tr><th>প্রশ্ন</th><th>উত্তর</th></tr>
+        <tr><td>Collected, shared, or both?</td><td>Collected এবং Shared দুটোই</td></tr>
+        <tr><td>Processed ephemerally?</td><td>No</td></tr>
+        <tr><td>Required or optional?</td><td>Data collection is required</td></tr>
+        <tr><td>কেন collected?</td><td>Advertising or marketing, Analytics, Fraud prevention, security, and compliance</td></tr>
+        <tr><td>কেন shared?</td><td>Advertising or marketing, Analytics, Fraud prevention, security, and compliance</td></tr>
+      </table>
+
+      <h3>8. Device or other IDs</h3>
+      <table>
+        <tr><th>প্রশ্ন</th><th>উত্তর</th></tr>
+        <tr><td>Collected, shared, or both?</td><td>Collected এবং Shared দুটোই</td></tr>
+        <tr><td>Processed ephemerally?</td><td>No</td></tr>
+        <tr><td>Required or optional?</td><td>Data collection is required</td></tr>
+        <tr><td>কেন collected?</td><td>App functionality, Advertising or marketing, Analytics, Fraud prevention, security, and compliance</td></tr>
+        <tr><td>কেন shared?</td><td>Advertising or marketing, Analytics, Fraud prevention, security, and compliance</td></tr>
+      </table>
+      <p class="small">Install ID আমাদের সার্ভারে যায়, যাতে এক ফোনের বিল্ড অন্য ফোন থেকে আলাদা থাকে। সার্ভারে এর hash রাখা হয়। Advertising ID AdMob-এর কাছে যেতে পারে। ইউজার অ্যাড ট্র্যাকিং বন্ধ করতে পারলেও install ID বিল্ডের জন্য লাগে, তাই পুরো টাইপ required।</p>
+    </div>
+
+    <div class="card">
+      <span class="step">ধাপ ৫</span>
+      <h2>যে অপশনগুলো বন্ধ রাখবেন</h2>
+      <ul>
+        <li><strong>Independent security review:</strong> না। অ্যাপের আলাদা সিকিউরিটি অডিট হয়নি।</li>
+        <li><strong>UPI payments badge:</strong> না। অ্যাপে UPI পেমেন্ট নেই।</li>
+        <li><strong>Families policy badge:</strong> এই ফর্ম থেকে চালু করবেন না। ApkBox শিশুদের অ্যাপ হিসেবে বানানো হয়নি। Target audience আলাদা ফর্ম।</li>
+      </ul>
+      <p>শেষে <strong>Store listing preview</strong> দেখুন। তারপর <strong>Save</strong> বা <strong>Submit</strong>। সাবমিটের আগে প্রাইভেসি পলিসি URL স্টোর লিস্টিংয়েও সেট আছে কিনা দেখুন।</p>
+    </div>
+
+    <div class="card">
+      <h2>Data safety-এর বাইরে, কিন্তু AdMob থাকলে লাগবে</h2>
+      <p>এটা Data safety ফর্মের প্রশ্ন নয়। তবু AdMob অ্যাপে Play Console আলাদা করে জিজ্ঞেস করে।</p>
+      <p class="pick"><strong>App content → Advertising ID:</strong> Yes, অ্যাপ advertising ID ব্যবহার করে। কারণ হিসেবে <strong>Advertising or marketing</strong> সিলেক্ট করুন। রিলিজ ম্যানিফেস্টে <code>AD_ID</code> পারমিশন আছে।</p>
+    </div>
+
+    <div class="card">
+      <h2>সাবমিটের আগে মিলিয়ে নিন</h2>
+      <ul>
+        <li>প্রাইভেসি পলিসিতে AdMob, advertising ID, install ID, বিল্ড ফাইল, আর ৩০ দিনের ডিলিট লেখা আছে। ফর্মের উত্তর তার সঙ্গে মিলবে।</li>
+        <li>স্টোর লিস্টিংয়ে দেখানো Data safety আর এই ফর্ম একই হতে হবে।</li>
+        <li>পরে AdMob বাদ দিলে, লগইন যোগ করলে, বা নতুন SDK দিলে ফর্ম আবার আপডেট করতে হবে।</li>
+      </ul>
+      <p class="small">সূত্র: Google Play Data safety help, Google-এর Data deletion নির্দেশনা, আর AdMob-এর Play data disclosure। অ্যাপের SDK এখন Google Mobile Ads 25.5.0। Google-এর প্রকাশিত disclosure পাতা লেটেস্ট SDK-এর কথা বলে; সেখানে যে ডেটাগুলো লেখা, সেগুলোই এই ফর্মে ধরা হয়েছে।</p>
+    </div>
+  </main>
+</body>
+</html>
